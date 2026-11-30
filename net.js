@@ -72,6 +72,8 @@
         } catch (e) {}
         // 单机：进房后自动补机器人，直接开打
         setTimeout(() => { if (this.ready) this.send({ t: 'addBot' }); }, 30);
+        // 单机：房间开好了，但先把人放在大厅里挑游戏，别一进来就被拽进斗地主
+        setTimeout(() => { if (window.APP && APP.goLobby) APP.goLobby(); }, 140);
       }
       if (m.t === 'rejoinFail') {
         this.code = null; this.seat = -1;
