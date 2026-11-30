@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e16">
+<title>连不上 · 双人小游戏</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 0%,#122031 0%,#0a0e16 62%,#070a11 100%);
+    color:#eef2f8;
+    font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px calc(24px + env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));
+  }
+  .box{width:100%;max-width:380px;text-align:center}
+  .ic{
+    width:76px;height:76px;margin:0 auto 20px;border-radius:22px;
+    background:linear-gradient(160deg,#1b2739,#101724);
+    border:1px solid rgba(255,255,255,.09);
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;box-shadow:0 16px 40px rgba(0,0,0,.45);
+  }
+  h1{font-size:20px;margin:0 0 8px;font-weight:650;letter-spacing:.02em}
+  p{color:#8e9bb0;font-size:14px;margin:0 0 22px}
+  code{
+    display:block;padding:10px 12px;margin:0 0 18px;border-radius:10px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);
+    color:#b9c6d8;font-size:13px;word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  button{
+    width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:600;
+    color:#08120c;background:linear-gradient(180deg,#37d98f,#1fa96b);
+    box-shadow:0 10px 26px rgba(31,169,107,.30);
+  }
+  button:active{transform:translateY(1px)}
+  ul{text-align:left;color:#7e8ca0;font-size:13px;padding-left:18px;margin:22px 0 0}
+  li{margin-bottom:7px}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="ic">📡</div>
+    <h1>暂时连不上</h1>
+    <p>游戏服务器现在没有响应。它跑在你们家那台电脑上，电脑关机、睡眠或者关掉服务窗口都会导致断连。</p>
+    <code id="u"></code>
+    <button onclick="location.replace('/')">重新连接</button>
+    <ul>
+      <li>确认电脑开着、没有睡眠</li>
+      <li>确认电脑上那个黑色命令行窗口还在运行</li>
+      <li>检查手机网络是否正常</li>
+    </ul>
+  </div>
+<script>
+  document.getElementById('u').textContent = location.origin;
+</script>
+</body>
+</html>

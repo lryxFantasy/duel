@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<meta name="theme-color" content="#0a0e16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>双人小游戏</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="双人游戏">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ 大厅 ============ -->
+  <section id="lobby" class="screen active">
+    <div class="lobby-bg"><i></i><i></i><i></i><s></s></div>
+    <div class="lobby-wrap">
+      <header class="brand">
+        <div class="brandMark">
+          <span class="bmCard bm1">A</span>
+          <span class="bmCard bm2">♠</span>
+          <span class="bmBall">8</span>
+        </div>
+        <h1>双人小游戏</h1>
+        <p>斗地主 · 台球 · 五子棋 · 翻转棋 · 四子棋 · 炉心 · 蛇蛇 · 炸弹人 · 打砖块</p>
+      </header>
+
+      <div class="nameRow">
+        <span class="fieldTag">昵称</span>
+        <input id="myName" maxlength="12" placeholder="起个名字" autocomplete="off">
+      </div>
+
+      <!-- 已经在一个房间里时显示：直接换游戏，不用再输邀请码 -->
+      <div class="roomBar" id="roomBar" hidden>
+        <span class="rbDot"></span>
+        <span class="rbTx">房间里 <b id="rbCode">----</b></span>
+        <button id="rbBack" class="mini">回到牌桌</button>
+        <button id="rbQuit" class="mini rbQuit">退出房间</button>
+      </div>
+
+      <div class="secLabel">
+        <span id="secHint">选一款开打</span>
+        <button id="helpBtn" class="helpBtn" aria-label="玩法说明">? 玩法</button>
+      </div>
+
+      <div class="gamePick">
+        <button class="gcard" data-kind="ddz">
+          <span class="gGlow"></span>
+          <span class="thumb">
+            <i class="thFelt"></i>
+            <i class="thC thC1"><b>A</b><s>♠</s></i>
+            <i class="thC thC2"><b>K</b><s>♥</s></i>
+            <i class="thC thC3"><b>Q</b><s>♦</s></i>
+          </span>
+          <b class="gName">斗地主</b>
+          <em>三人局 · 可单挑 AI</em>
+        </button>
+        <button class="gcard" data-kind="pool">
+          <span class="gGlow"></span>
+          <span class="thumb">
+            <i class="thFelt"></i>
+            <i class="thBall b8">8</i>
+            <i class="thBall b3">3</i>
+            <i class="thBall bW"></i>
+          </span>
+          <b class="gName">台球</b>
+          <em>8 球 · 真实物理</em>
+        </button>
+        <button class="gcard" data-kind="gomoku">
+          <span class="gGlow"></span>
+          <span class="thumb">
+            <i class="thWood"></i>
+            <i class="thStone stB s1"></i>
+            <i class="thStone stB s2"></i>
+            <i class="thStone stW s3"></i>
+            <i class="thStone stW s4"></i>
+          </span>
+          <b class="gName">五子棋</b>
+          <em>15 路 · 单挑 AI</em>
+        </button>
+        <button class="gcard" data-kind="reversi">
+          <span class="gGlow"></span>
+          <span class="thumb">
+            <i class="thOth"></i>
+            <i class="thDisc dB d1"></i>
+            <i class="thDisc dW d2"></i>
+            <i class="thDisc dW d3"></i>
+            <i class="thDisc dB d4"></i>
+          </span>
+          <b class="gName">翻转棋</b>
+          <em>黑白棋 · 抢角取胜</em>
+        </button>
+        <button class="gcard wide" data-kind="c4">
+          <span class="gGlow"></span>
+          <span class="thumb">
+            <i class="thC4"></i>
+            <i class="thSlot sl1"></i><i class="thSlot sl2"></i><i class="thSlot sl3"></i>
+            <i class="thSlot sl4"></i><i class="thSlot sl5"></i><i class="thSlot sl6"></i>
+            <i class="thSlot sl7"></i>
+            <i class="thDrop dd1"></i><i class="thDrop dd2"></i><i class="thDrop dd3"></i>
+            <i class="thDrop dd4"></i>
+          </span>
+          <b class="gName">四子棋</b>
+          <em>重力连四 · 一列定胜负</em>
+        </button>
+        <button class="gcard wide hot" data-kind="reactor">
+          <span class="gGlow"></span>
+          <span class="thumb thR">
+            <i class="thCore"></i>
+            <i class="thRing r1"></i><i class="thRing r2"></i>
+            <i class="thSpark sp1"></i><i class="thSpark sp2"></i><i class="thSpark sp3"></i>
+            <i class="thBar bs"><s></s></i>
+          </span>
+          <b class="gName">炉心</b>
+          <em>增量竞速 · 谁先把数字堆到十亿</em>
+          <span class="hotTag">新</span>
+        </button>
+
+        <button class="gcard" data-kind="snake">
+          <span class="gGlow"></span>
+          <span class="thumb thSn">
+            <i class="thGrid"></i>
+            <i class="thSnek sg1"></i><i class="thSnek sg2"></i><i class="thSnek sg3"></i>
+            <i class="thApple"></i>
+          </span>
+          <b class="gName">蛇蛇对决</b>
+          <em>19×15 · 一条命定生死</em>
+          <span class="hotTag">新</span>
+        </button>
+
+        <button class="gcard" data-kind="bomber">
+          <span class="gGlow"></span>
+          <span class="thumb thBm">
+            <i class="thBrick bw1"></i><i class="thBrick bw2"></i>
+            <i class="thBomb"></i>
+            <i class="thFlame f1"></i><i class="thFlame f2"></i>
+          </span>
+          <b class="gName">炸弹人</b>
+          <em>15×13 · 一颗雷定输赢</em>
+          <span class="hotTag">新</span>
+        </button>
+
+        <button class="gcard wide" data-kind="breaker">
+          <span class="gGlow"></span>
+          <span class="thumb thBk">
+            <i class="thBkRow br1"></i>
+            <i class="thBkRow br2"></i>
+            <i class="thBkRow br3"></i>
+            <i class="thBkBall"></i>
+            <i class="thBkPad"></i>
+          </span>
+          <b class="gName">打砖块竞速</b>
+          <em>上下分屏 · 先清完你的墙</em>
+          <span class="hotTag">新</span>
+        </button>
+      </div>
+
+      <div class="joinRow">
+        <input id="codeIn" maxlength="4" placeholder="邀请码" autocomplete="off" inputmode="text">
+        <button id="joinBtn" class="btn-p">加入</button>
+      </div>
+
+      <button id="createBtn" class="btn-g">创建房间</button>
+      <p class="hint" id="lanHint"></p>
+
+      <div class="pubBox" id="pubBox" hidden>
+        <div class="pubHead">
+          <span class="pubDot"></span>
+          <b>公网地址</b>
+          <em>不在家也能玩</em>
+        </div>
+        <div class="pubRow">
+          <code id="pubUrl">—</code>
+          <button id="pubCopy" class="mini">复制</button>
+        </div>
+        <img id="pubQr" class="pubQr" alt="扫码进入" hidden>
+        <p class="pubTip" id="pubTip" hidden>让对方用手机相机扫码，直接进入游戏</p>
+        <button id="pubShare" class="btn-t tiny" hidden>分享给对方</button>
+      </div>
+
+      <button id="installBtn" class="installBtn" hidden>
+        <span class="instIco">⤓</span>
+        <span class="instTx">装到桌面，像 App 一样打开</span>
+      </button>
+      <div class="iosTip" id="iosTip" hidden>
+        <b>iPhone 装成 App：</b>点底部「分享」→「添加到主屏幕」
+      </div>
+
+      <div class="soundRow">
+        <button id="sfxToggle" class="sndBtn on" aria-label="音效">
+          <span class="sndIco">🔊</span><span class="sndTx">音效</span>
+        </button>
+        <button id="bgmToggle" class="sndBtn on" aria-label="音乐">
+          <span class="sndIco">🎵</span><span class="sndTx">音乐</span>
+        </button>
+        <button id="fsToggle" class="sndBtn" aria-label="全屏">
+          <span class="sndIco">⛶</span><span class="sndTx">全屏</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 等待 ============ -->
+  <section id="waiting" class="screen">
+    <div class="wait-wrap">
+      <h2 id="waitTitle">房间已创建</h2>
+      <div class="codeBox">
+        <span class="codeLbl">邀请码</span>
+        <strong id="codeShow">----</strong>
+        <button id="copyBtn" class="mini">复制</button>
+      </div>
+      <div class="invBox" id="invBox" hidden>
+        <img id="invQr" class="invQr" alt="扫码加入">
+        <p class="invTip">让对方用相机扫这个码<br>直接进你的房间</p>
+      </div>
+      <div class="seats" id="seatList"></div>
+      <div class="waitBtns">
+        <button id="addBotBtn" class="btn-g">加机器人对战</button>
+        <button id="startBtn" class="btn-p">开始</button>
+        <button id="leaveBtn" class="btn-t">离开</button>
+      </div>
+      <p class="hint">把邀请码发给对方，打开同一网址输入即可</p>
+    </div>
+  </section>
+
+  <!-- ============ 斗地主 ============ -->
+  <section id="ddzScreen" class="screen game">
+    <div class="ddz-wrap">
+      <div class="ddz-felt"></div>
+
+      <div class="ddz-top">
+        <div class="pchip" id="chipL"><span class="av">对</span><b>对象</b><i>17</i></div>
+        <div class="ddz-mid">
+          <div class="multBox">
+            <span id="ddzBase">底分 1</span>
+            <span id="ddzMult">×1</span>
+          </div>
+          <div class="bottomCards" id="bottomCards"></div>
+        </div>
+        <div class="pchip right" id="chipR"><span class="av">机</span><b>机器人</b><i>17</i></div>
+      </div>
+
+      <div class="ddz-table">
+        <div class="playZone" id="playZone">
+          <div class="pzleft" id="pzL"></div>
+          <div class="pzcenter" id="pzC"></div>
+          <div class="pzright" id="pzR"></div>
+        </div>
+        <div class="tip" id="ddzTip"></div>
+      </div>
+
+      <div class="bidBar" id="bidBar">
+        <button data-bid="0" class="bid b0">不叫</button>
+        <button data-bid="1" class="bid">1 分</button>
+        <button data-bid="2" class="bid">2 分</button>
+        <button data-bid="3" class="bid">3 分</button>
+      </div>
+
+      <div class="handZone">
+        <div class="handScroll" id="handScroll"></div>
+        <div class="actBar" id="actBar">
+          <button id="hintBtn" class="act ghost">提示</button>
+          <button id="passBtn" class="act ghost">不要</button>
+          <button id="playBtn" class="act primary">出牌</button>
+        </div>
+      </div>
+    </div>
+    <div class="fxLayer" id="fxLayer"></div>
+  </section>
+
+  <!-- ============ 台球 ============ -->
+  <section id="poolScreen" class="screen game">
+    <div class="pool-wrap">
+      <div class="pool-hud">
+        <div class="pchip" id="pchip0"><span class="av">我</span><b>你</b><i class="grp"></i></div>
+        <div class="pool-msg" id="poolMsg">开球</div>
+        <div class="pchip right" id="pchip1"><span class="av">对</span><b>对象</b><i class="grp"></i></div>
+      </div>
+      <div class="pool-stage">
+        <canvas id="poolCv"></canvas>
+        <div class="powWrap">
+          <div class="powBar"><div class="powFill" id="powFill"></div></div>
+          <div class="spinPad" id="spinPad"><div class="spinDot" id="spinDot"></div></div>
+        </div>
+      </div>
+      <div class="pool-foot">
+        <span id="poolTurn" class="turnTag">你的回合</span>
+        <button id="rotBtn" class="btn-t small rotBtn" aria-label="切换横屏">⤢ 横屏</button>
+        <button id="rematchPool" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 五子棋 ============ -->
+  <section id="gomokuScreen" class="screen game board-screen">
+    <div class="board-wrap">
+      <div class="board-hud">
+        <div class="pchip" id="gmChip0"><span class="av">黑</span><b>黑方</b><i>黑 · 0 手</i></div>
+        <div class="board-title">
+          <b>五子棋</b>
+          <span>15 路 · 五连即胜</span>
+        </div>
+        <div class="pchip right" id="gmChip1"><span class="av">白</span><b>白方</b><i>白 · 0 手</i></div>
+      </div>
+      <div class="board-stage">
+        <canvas id="gomokuCv"></canvas>
+      </div>
+      <div class="board-foot">
+        <span id="gomokuTip" class="turnTag">等待开局…</span>
+        <button id="rematchGm" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 翻转棋 ============ -->
+  <section id="reversiScreen" class="screen game board-screen">
+    <div class="board-wrap">
+      <div class="board-hud">
+        <div class="pchip" id="rvChip0"><span class="av">黑</span><b>黑方</b><i>黑 2 子</i></div>
+        <div class="board-title">
+          <b>翻转棋</b>
+          <span>黑白棋 · 8×8</span>
+        </div>
+        <div class="pchip right" id="rvChip1"><span class="av">白</span><b>白方</b><i>白 2 子</i></div>
+      </div>
+      <div class="board-bar" id="rvBar"></div>
+      <div class="board-stage">
+        <canvas id="reversiCv"></canvas>
+      </div>
+      <div class="board-foot">
+        <span id="rvTip" class="turnTag">等待开局…</span>
+        <button id="rematchRv" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 四子棋 ============ -->
+  <section id="c4Screen" class="screen game board-screen">
+    <div class="board-wrap">
+      <div class="board-hud">
+        <div class="pchip" id="c4Chip0"><span class="av">红</span><b>红方</b><i>红 · 先手</i></div>
+        <div class="board-title">
+          <b>四子棋</b>
+          <span>7×6 · 重力连四</span>
+        </div>
+        <div class="pchip right" id="c4Chip1"><span class="av">黄</span><b>黄方</b><i>黄 · 后手</i></div>
+      </div>
+      <div class="board-stage">
+        <canvas id="c4Cv"></canvas>
+      </div>
+      <div class="board-foot">
+        <span id="c4Tip" class="turnTag">等待开局…</span>
+        <button id="rematchC4" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 炉心（增量竞速） ============ -->
+  <section id="reactorScreen" class="screen game r-screen">
+    <div class="r-wrap">
+
+      <!-- 顶部：双方进度对比 -->
+      <div class="r-top">
+        <div class="r-side me" id="rMe">
+          <div class="r-name"><b id="rMeName">你</b><i id="rMeProd">0/秒</i></div>
+          <div class="r-num" id="rMeNum">0</div>
+        </div>
+        <div class="r-timer" id="rTimer"><b>5:00</b><s>剩余</s></div>
+        <div class="r-side foe" id="rFoe">
+          <div class="r-name"><b id="rFoeName">对手</b><i id="rFoeProd">0/秒</i></div>
+          <div class="r-num" id="rFoeNum">0</div>
+        </div>
+      </div>
+
+      <!-- 竞速条 -->
+      <div class="r-race">
+        <div class="r-fill me" id="rFillMe"></div>
+        <div class="r-fill foe" id="rFillFoe"></div>
+        <div class="r-race-lbl" id="rRaceLbl">目标 100.0B</div>
+      </div>
+
+      <!-- 主点击区 -->
+      <button class="r-tap" id="rTap">
+        <span class="r-tapGlow"></span>
+        <span class="r-tapIco">⚡</span>
+        <span class="r-tapMain"><b id="rTapGain">+1</b><em>点一下注能</em></span>
+        <span class="r-tapRipple" id="rRipple"></span>
+      </button>
+
+      <!-- 设备列表 -->
+      <div class="r-list" id="rList"></div>
+
+      <!-- 底部：升级 + 过载 -->
+      <div class="r-foot">
+        <div class="r-ups" id="rUps"></div>
+        <button class="r-pulse" id="rPulse">
+          <b>过载</b><i id="rPulseCd">可用</i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 蛇蛇对决 ============ -->
+  <section id="snakeScreen" class="screen game arc-screen">
+    <div class="arc-wrap">
+      <div class="arc-hud">
+        <div class="pchip" id="snChip0"><span class="av">●</span><b>你</b><i>绿蛇</i></div>
+        <div class="arc-title">
+          <b id="snScore">0 : 0</b>
+          <span id="snRound">第 1 局</span>
+        </div>
+        <div class="pchip right" id="snChip1"><span class="av">●</span><b>对手</b><i>橙蛇</i></div>
+      </div>
+      <div class="arc-bar"><i id="snTime"></i></div>
+      <div class="arc-stage">
+        <canvas id="snakeCv"></canvas>
+      </div>
+      <div class="arc-foot">
+        <span id="snakeTip" class="turnTag">方向键或滑动转向</span>
+        <button id="rematchSnake" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 炸弹人 ============ -->
+  <section id="bomberScreen" class="screen game arc-screen">
+    <div class="arc-wrap">
+      <div class="arc-hud">
+        <div class="pchip" id="bmChip0"><span class="av">●</span><b>你</b><i>绿</i></div>
+        <div class="arc-title">
+          <b id="bmScore">0 : 0</b>
+          <span id="bmRound">第 1 局</span>
+        </div>
+        <div class="pchip right" id="bmChip1"><span class="av">●</span><b>对手</b><i>橙</i></div>
+      </div>
+      <div class="arc-bar"><i id="bmTime"></i></div>
+      <div class="arc-stage bm-stage">
+        <canvas id="bomberCv"></canvas>
+        <div class="bm-pad" id="bmPad"><span>摇杆</span></div>
+        <button class="bm-bombBtn" id="bmBombBtn" aria-label="放炸弹">💣</button>
+      </div>
+      <div class="arc-foot">
+        <span id="bomberTip" class="turnTag">摇杆移动 · 按钮放弹</span>
+        <button id="rematchBomber" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 打砖块竞速 ============ -->
+  <section id="breakerScreen" class="screen game arc-screen">
+    <div class="arc-wrap">
+      <div class="arc-hud">
+        <div class="pchip" id="bkChip0"><span class="av">●</span><b>你</b><i id="bkMine">0/35</i></div>
+        <div class="arc-title">
+          <b id="bkScore">0 : 0</b>
+          <span id="bkRound">第 1 局</span>
+        </div>
+        <div class="pchip right" id="bkChip1"><span class="av">●</span><b>对手</b><i id="bkFoe">0/35</i></div>
+      </div>
+      <div class="arc-bar"><i id="bkTime"></i></div>
+      <div class="arc-stage bk-stage">
+        <canvas id="breakerCv"></canvas>
+      </div>
+      <div class="arc-foot">
+        <span id="breakerTip" class="turnTag">拖动控板 · 点击发球</span>
+        <button id="rematchBreaker" class="btn-t small">重开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结束浮层 ============ -->
+  <div id="overlay" class="overlay">
+    <div class="ov-card">
+      <div class="ovBadge" id="ovBadge">🏆</div>
+      <h3 id="ovTitle">胜利</h3>
+      <p id="ovText"></p>
+      <div class="ov-btns">
+        <button id="ovMain" class="btn-p">再来一局</button>
+        <button id="ovBack" class="btn-t">回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ============ 玩法说明 ============ -->
+  <div id="helpSheet" class="helpSheet" hidden>
+    <div class="hs-card">
+      <div class="hs-head">
+        <span class="hsThumb" id="hsThumb"></span>
+        <div>
+          <h3 id="hsTitle">玩法</h3>
+          <p id="hsTag"></p>
+        </div>
+      </div>
+      <ol class="hsSteps" id="hsSteps"></ol>
+      <div class="hs-tip" id="hsTip"></div>
+      <button id="hsClose" class="btn-p">知道了，开打</button>
+    </div>
+  </div>
+
+  <button id="backFloat" class="backFloat">返回</button>
+  <button id="fsFloat" class="backFloat fsFloat" aria-label="全屏">⛶</button>
+</div>
+
+<script src="games.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="net.js"></script>
+<script src="ddz.js"></script>
+<script src="pool.js"></script>
+<script src="gomoku.js"></script>
+  <script src="reversi.js"></script>
+  <script src="c4.js"></script>
+  <script src="reactor.js"></script>
+  <script src="snake.js"></script>
+  <script src="bomber.js"></script>
+  <script src="breaker.js"></script>
+  <script src="app.js"></script>
+<script>
+/* 单机版：不注册 Service Worker（纯静态，避免旧缓存） */
+</script>
+</body>
+</html>
